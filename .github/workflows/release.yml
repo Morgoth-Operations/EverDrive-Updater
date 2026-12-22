@@ -1,0 +1,43 @@
+name: Publish
+
+# Builds one self-contained executable per platform and attaches them to the release.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, rid: win-x64,     asset: edupdate_win.zip }
+          - { os: windows-latest, rid: win-arm64,   asset: edupdate_win_arm64.zip }
+          - { os: ubuntu-latest,  rid: linux-x64,   asset: edupdate_linux.zip }
+          - { os: ubuntu-latest,  rid: linux-arm64, asset: edupdate_linux_arm64.zip }
+          - { os: macos-latest,   rid: osx-arm64,   asset: edupdate_mac.zip }
+          - { os: macos-latest,   rid: osx-x64,     asset: edupdate_mac_intel.zip }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          dotnet publish edupdate.csproj -c Release -r ${{ matrix.rid }} --self-contained true \
+            -p:Version="$version" -p:DebugType=none -o publish
+      - name: Pack
+        shell: bash
+        run: |
+          cd publish
+          if [ -f edupdate.exe ]; then 7z a -tzip "../${{ matrix.asset }}" edupdate.exe; else zip "../${{ matrix.asset }}" edupdate; fi
+      - name: Attach to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" "${{ matrix.asset }}" --clobber

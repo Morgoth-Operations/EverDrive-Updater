@@ -1,0 +1,14 @@
+bin/
+obj/
+publish/
+*.user
+.vs/
+.DS_Store
+TestResults/
+
+# Files the updater writes when it is run from the repo folder
+edupdate_settings.json
+edupdate_backups/
+
+# The executable that build.sh produces
+/edupdate

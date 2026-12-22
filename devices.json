@@ -1,0 +1,247 @@
+[
+  {
+    "id": "ed64-pro",
+    "name": "EverDrive-64 Pro",
+    "system": "Nintendo 64",
+    "type": "efu",
+    "url": "everdrive-64/pro-series/firmware/",
+    "pattern": "^ed64-pro-fw-v(\\d+(?:\\.\\d+)+)\\.efu$",
+    "changelog": "changelog.txt",
+    "system_folder": "ed64",
+    "detect": ["ed64/edapp"],
+    "notes": []
+  },
+  {
+    "id": "ed64-x",
+    "name": "EverDrive-64 X-series (X5/X7)",
+    "system": "Nintendo 64",
+    "type": "zip",
+    "url": "everdrive-64/x-series/OS/",
+    "pattern": "^OS-V(\\d+(?:\\.\\d+)+)\\.zip$",
+    "changelog": "changelist.txt",
+    "system_folder": "ED64",
+    "detect": ["ED64/OS64.v64"],
+    "notes": [
+      "This OS is for X-series carts only. EverDrive-64 V2.5 and V3 carts must stay on OS v2.x.",
+      "Analogue 3D compatibility needs a bootloader update: https://krikzz.com/pub/support/everdrive-64/x-series/bootloader/"
+    ]
+  },
+  {
+    "id": "gb-x",
+    "name": "EverDrive-GB X-series (X3/X5/X7)",
+    "system": "Game Boy / Game Boy Color",
+    "type": "zip",
+    "url": "everdrive-gb/x-series/OS/",
+    "pattern": "^GBC-OS-v(\\d+(?:\\.\\d+)+)\\.zip$",
+    "changelog": "changelist.txt",
+    "system_folder": "GBCSYS",
+    "detect": ["GBCSYS/GBCOS.BIN"],
+    "notes": []
+  },
+  {
+    "id": "gba-pro",
+    "name": "EverDrive-GBA Pro",
+    "system": "Game Boy Advance",
+    "type": "efu",
+    "url": "everdrive-gba/pro-series/firmware/",
+    "pattern": "^edgba-pro-fw-v(\\d+(?:\\.\\d+)+)\\.efu$",
+    "changelog": "changelog.txt",
+    "system_folder": "edgba",
+    "detect": ["edgba/syscore"],
+    "notes": []
+  },
+  {
+    "id": "gba",
+    "name": "EverDrive-GBA X5 / Mini",
+    "system": "Game Boy Advance",
+    "type": "zip",
+    "url": "everdrive-gba/original-series/OS/",
+    "pattern": "^GBAOS-v(\\d+(?:\\.\\d+)+)\\.zip$",
+    "changelog": "changelist.txt",
+    "system_folder": "GBASYS",
+    "detect": ["GBASYS/GBAOS.gba"],
+    "notes": [],
+    "emulator_folder": "GBASYS/emu",
+    "emulators": [
+      {
+        "id": "goomba",
+        "name": "Goomba Color",
+        "systems": "Game Boy / Game Boy Color",
+        "repo": "Dwedit/goombacolor",
+        "asset": "^goombacolor.*\\.zip$",
+        "file": "goomba.gba",
+        "install": ["gb.gba", "gbc.gba"]
+      },
+      {
+        "id": "pocketnes",
+        "name": "PocketNES",
+        "systems": "NES",
+        "repo": "Dwedit/PocketNES",
+        "asset": "^PocketNES.*\\.zip$",
+        "file": "pocketnes.gba",
+        "install": ["nes.gba"],
+        "prerelease": true
+      },
+      {
+        "id": "s8gba",
+        "name": "S8GBA",
+        "systems": "Master System / Game Gear",
+        "repo": "FluBBaOfWard/S8GBA",
+        "asset": "^S8GBA.*\\.zip$",
+        "file": "S8GBA.gba",
+        "install": ["sms.gba", "gg.gba"],
+        "experimental": true
+      },
+      {
+        "id": "ngpgba",
+        "name": "NGPGBA",
+        "systems": "Neo Geo Pocket / Color",
+        "repo": "FluBBaOfWard/NGPGBA",
+        "asset": "^NGPGBA.*\\.zip$",
+        "file": "NGPGBA.gba",
+        "install": ["ngp.gba", "ngc.gba"],
+        "experimental": true
+      }
+    ]
+  },
+  {
+    "id": "n8-pro",
+    "name": "EverDrive-N8 Pro",
+    "system": "NES / Famicom",
+    "type": "efu",
+    "url": "everdrive-n8/pro-series/firmware/",
+    "pattern": "^edn8-pro-fw-v(\\d+(?:\\.\\d+)+)\\.efu$",
+    "changelog": "changelog.txt",
+    "system_folder": "EDN8",
+    "detect": ["EDN8"],
+    "notes": [
+      "Carts running an OS older than 2.15 cannot install EFU files. Install OS 2.15 first: https://krikzz.com/pub/support/everdrive-n8/pro-series/firmware/legacy/",
+      "Krikzz says not to use that legacy firmware on carts manufactured in 2025 or later."
+    ]
+  },
+  {
+    "id": "n8",
+    "name": "EverDrive-N8 (original)",
+    "system": "NES / Famicom",
+    "type": "zip",
+    "url": "everdrive-n8/original-series/OS/",
+    "pattern": "^nesos-v(\\d+(?:\\.\\d+)+)\\.zip$",
+    "changelog": "changelist.txt",
+    "system_folder": "EDFC",
+    "detect": ["EDFC/OS.BIN"],
+    "notes": []
+  },
+  {
+    "id": "mega-pro",
+    "name": "Mega EverDrive Pro",
+    "system": "Mega Drive / Genesis",
+    "type": "efu",
+    "url": "mega-everdrive/pro-series/firmware/",
+    "pattern": "^mega-pro-fw-v(\\d+(?:\\.\\d+)+)\\.efu$",
+    "changelog": "changelog.txt",
+    "system_folder": "MEGA",
+    "detect": ["MEGA/syscore", "MEGA/edapp/nes"],
+    "notes": [
+      "Carts running an OS older than 4.20 cannot install EFU files. Install OS 4.20 first: https://krikzz.com/pub/support/mega-everdrive/pro-series/firmware/legacy/",
+      "Krikzz says not to use that legacy firmware on carts manufactured in 2025 or later."
+    ]
+  },
+  {
+    "id": "mega-core",
+    "name": "Mega EverDrive Core",
+    "system": "Mega Drive / Genesis",
+    "type": "efu",
+    "url": "mega-everdrive/core-series/firmware/",
+    "pattern": "^mega-core-fw-v(\\d+(?:\\.\\d+)+)\\.efu$",
+    "changelog": "changelog.txt",
+    "system_folder": "MEGA",
+    "detect": ["MEGA/syscore"],
+    "notes": []
+  },
+  {
+    "id": "mega-x",
+    "name": "Mega EverDrive X3/X5/X7",
+    "system": "Mega Drive / Genesis",
+    "type": "zip",
+    "url": "mega-everdrive/x3x5x7/OS/",
+    "pattern": "^MEGAOS-V(\\d+(?:\\.\\d+)+)\\.zip$",
+    "changelog": "changelist.txt",
+    "system_folder": "MEGA",
+    "detect": ["MEGA/MEGA.BIN"],
+    "notes": []
+  },
+  {
+    "id": "sms-x",
+    "name": "Master EverDrive X7",
+    "system": "Master System",
+    "type": "zip",
+    "url": "master-everdrive/x-series/OS/",
+    "pattern": "^SMSOS-v(\\d+(?:\\.\\d+)+)\\.zip$",
+    "changelog": "changelist.txt",
+    "system_folder": "SMSSYS",
+    "detect": ["SMSSYS/SMSOS.BIN"],
+    "notes": []
+  },
+  {
+    "id": "snes-x",
+    "name": "Super EverDrive X-series",
+    "system": "SNES / Super Famicom",
+    "type": "zip",
+    "url": "super-everdrive/x-series/OS/",
+    "pattern": "^SNESOS-v(\\d+(?:\\.\\d+)+)\\.zip$",
+    "changelog": "changelist.txt",
+    "system_folder": "SPED",
+    "detect": ["SPED/SNESOS.SMC"],
+    "notes": []
+  },
+  {
+    "id": "snes-v2",
+    "name": "Super EverDrive v2",
+    "system": "SNES / Super Famicom",
+    "type": "zip",
+    "url": "super-everdrive/v2/OS/",
+    "pattern": "^snesos-v(\\d+)\\.zip$",
+    "changelog": "changelist.txt",
+    "system_folder": "SPED",
+    "detect": ["SPED/OS.SMC"],
+    "notes": []
+  },
+  {
+    "id": "turbo-pro",
+    "name": "Turbo EverDrive Pro",
+    "system": "PC Engine / TurboGrafx-16",
+    "type": "efu",
+    "url": "turbo-everdrive/pro-series/firmware/",
+    "pattern": "^edturbo-(?:pro-)?fw-v(\\d+(?:\\.\\d+)+)\\.efu$",
+    "changelog": "changelog.txt",
+    "system_folder": "edturbo",
+    "detect": ["edturbo/syscore", "edturbo/bios"],
+    "notes": [
+      "Analogue Duo owners: after the firmware update the screen goes black and never returns to the menu. Wait about 30 seconds, then power the system off and on again."
+    ]
+  },
+  {
+    "id": "turbo-core",
+    "name": "Turbo EverDrive Core",
+    "system": "PC Engine / TurboGrafx-16",
+    "type": "efu",
+    "url": "turbo-everdrive/core-series/firmware/",
+    "pattern": "^edturbo-core-fw-v(\\d+(?:\\.\\d+)+)\\.efu$",
+    "changelog": "",
+    "system_folder": "edturbo",
+    "detect": ["edturbo/syscore"],
+    "notes": []
+  },
+  {
+    "id": "turbo-v2",
+    "name": "Turbo EverDrive v2",
+    "system": "PC Engine / TurboGrafx-16",
+    "type": "zip",
+    "url": "turbo-everdrive/v2/os/",
+    "pattern": "^turbo-os-v(\\d+)\\.zip$",
+    "changelog": "",
+    "system_folder": "TBED",
+    "detect": ["TBED/os.pce"],
+    "notes": []
+  }
+]
